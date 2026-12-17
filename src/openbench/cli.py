@@ -755,7 +755,7 @@ def build_parser() -> argparse.ArgumentParser:
     runs_compare_p.add_argument(
         "--format",
         choices=["text", "json", "markdown", "csv", "html"],
-        default=None,
+        default="text",
         help="Output format (default: infer from --output, otherwise text). "
              "v0.6.0: html writes a self-contained report with tokens and estimated cost.",
     )
@@ -2701,9 +2701,11 @@ def _handle_runs(args: argparse.Namespace) -> int:
             print(f"Error: {exc}", file=sys.stderr)
             return 1
 
-        report_format = args.format or _format_from_output_extension(
-            args.output, ("markdown", "json", "csv", "html"),
-        )
+        report_format = args.format
+        if report_format == "text" and args.output:
+            report_format = _format_from_output_extension(
+                args.output, ("markdown", "json", "csv", "html"),
+            )
         if report_format == "html":
             from openbench.html_report import render_run_comparison_html
 

@@ -224,7 +224,7 @@ Compare two or more experiment runs by their RUN_IDs.
 | `run_ids` | yes |  |  | Two or more experiment run IDs. |
 | `--experiments-dir` |  |  |  | Directory holding the experiment runs (default: experiments). |
 | `--output` |  |  |  | Write the comparison to this file (.json, .csv, .md, .html or .htm); default: print it. |
-| `--format` |  |  | `text`, `json`, `markdown`, `csv`, `html` | Output format (default: infer from --output, otherwise text). v0.6.0: html writes a self-contained report with tokens and estimated cost. |
+| `--format` |  | `text` | `text`, `json`, `markdown`, `csv`, `html` | Output format (default: infer from --output, otherwise text). v0.6.0: html writes a self-contained report with tokens and estimated cost. |
 
 ## `openbench rank`
 
